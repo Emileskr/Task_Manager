@@ -1,0 +1,21 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: 5
+  database: task_management
+  username: task_manager
+  password: 12345678
+  host: localhost
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: task_management_test
+
+production:
+  <<: *default
+  database: task_management
+  username: task_manager
+  password: <%= ENV['TASK_MANAGER_DATABASE_PASSWORD'] %>
